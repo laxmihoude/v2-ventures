@@ -1,74 +1,92 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { Building2, TrendingUp, User, LayoutDashboard, Menu, X } from 'lucide-react';
+import { Building2, TrendingUp, User, Menu, X, Wallet } from 'lucide-react';
 import { useState } from 'react';
+import { useUser } from '../contexts/UserContext';
+import './Layout.css';
 
 export default function Layout() {
   const location = useLocation();
+  const { balance } = useUser();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Home', path: '/', icon: <Building2 size={20} /> },
-    { name: 'Portfolio', path: '/portfolio', icon: <TrendingUp size={20} /> },
-    { name: 'Accounts', path: '/accounts', icon: <User size={20} /> },
+    { name: 'Home',      path: '/',          icon: <Building2 size={18} /> },
+    { name: 'Portfolio', path: '/portfolio', icon: <TrendingUp size={18} /> },
+    { name: 'Accounts',  path: '/accounts',  icon: <User size={18} /> },
   ];
+
+  const isActive = (path) => location.pathname === path;
 
   return (
     <>
-      <header className="glass-panel" style={{ borderRadius: 0, borderTop: 0, borderLeft: 0, borderRight: 0, position: 'sticky', top: 0, zIndex: 50 }}>
-        <div className="container flex items-center justify-between" style={{ height: '70px' }}>
-          <Link to="/" className="flex items-center gap-3">
-            <img src="/logo.png" alt="Apex Logo" style={{ width: '40px', height: '40px', objectFit: 'contain', borderRadius: '4px', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.5))' }} />
-            <span style={{ fontSize: '1.4rem', fontWeight: 700, letterSpacing: '-0.5px' }}>
-              <span style={{ color: 'var(--primary)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>Apex Build </span>
-              <span style={{ color: 'var(--accent)', textShadow: '0 1px 3px rgba(0,0,0,0.8)' }}>& Invest</span>
+      <header className="layout-header">
+        <div className="container layout-header-inner">
+
+          {/* Logo */}
+          <Link to="/" className="layout-logo">
+            <div className="layout-logo-icon">
+              <img
+                src="/logo.png"
+                alt="Apex Logo"
+                onError={e => { e.target.style.display = 'none'; }}
+              />
+            </div>
+            <span className="layout-logo-text">
+              <span className="gold">Apex</span>
+              <span className="muted"> Build </span>
+              <span className="blue">&amp; Invest</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="flex items-center gap-6" style={{ display: 'none' }} id="desktop-nav">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.path} 
+          <nav className="nav-desktop">
+            {navLinks.map(link => (
+              <Link
+                key={link.path}
                 to={link.path}
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '0.5rem',
-                  color: location.pathname === link.path ? 'var(--primary)' : 'var(--text-main)'
-                }}
+                className={`nav-link ${isActive(link.path) ? 'active' : ''}`}
               >
                 {link.icon}
-                <span style={{ fontWeight: 500 }}>{link.name}</span>
+                <span>{link.name}</span>
+                {isActive(link.path) && <div className="nav-link-dot" />}
               </Link>
             ))}
           </nav>
 
-          <button 
-            className="btn-outline" 
-            style={{ display: 'block' }} 
-            id="mobile-menu-btn"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Right cluster */}
+          <div className="header-right">
+            <div className="balance-pill">
+              <Wallet size={15} color="var(--emerald)" />
+              <span className="balance-pill-amount">${balance.toLocaleString()}</span>
+            </div>
+
+            <Link to="/portfolio" className="btn-primary nav-cta">
+              Invest Now
+            </Link>
+
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Nav */}
         {isMenuOpen && (
-          <div className="glass-panel" style={{ padding: '1rem', borderRadius: 0, position: 'absolute', width: '100%' }}>
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link 
-                  key={link.path} 
+          <div className="mobile-nav">
+            <nav className="mobile-nav-links">
+              {navLinks.map(link => (
+                <Link
+                  key={link.path}
                   to={link.path}
-                  style={{ 
-                    display: 'flex', alignItems: 'center', gap: '0.5rem',
-                    color: location.pathname === link.path ? 'var(--primary)' : 'var(--text-main)'
-                  }}
+                  className={`mobile-nav-link ${isActive(link.path) ? 'active' : ''}`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.icon}
-                  <span style={{ fontWeight: 500 }}>{link.name}</span>
+                  {link.name}
                 </Link>
               ))}
             </nav>
@@ -76,30 +94,47 @@ export default function Layout() {
         )}
       </header>
 
-      <style dangerouslySetInnerHTML={{__html: `
-        @media (min-width: 768px) {
-          #desktop-nav { display: flex !important; }
-          #mobile-menu-btn { display: none !important; }
-        }
-      `}} />
-
       <main style={{ flex: 1 }}>
         <Outlet />
       </main>
 
-      <footer className="glass-panel" style={{ borderRadius: 0, borderBottom: 0, borderLeft: 0, borderRight: 0, marginTop: '4rem' }}>
-        <div className="container py-12 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <img src="/logo.png" alt="Apex Logo" style={{ width: '28px', height: '28px', objectFit: 'contain', borderRadius: '2px' }} />
-            <span style={{ fontWeight: 700 }}>
-              <span style={{ color: 'var(--primary)' }}>Apex Build </span>
-              <span style={{ color: 'var(--accent)' }}>& Invest</span>
-            </span>
+      <footer className="layout-footer">
+        <div className="container footer-inner">
+          <div className="footer-top">
+            <div>
+              <div className="footer-brand-logo">
+                <div className="footer-logo-icon">
+                  <img src="/logo.png" alt="Logo" onError={e => { e.target.style.display = 'none'; }} />
+                </div>
+                <span className="footer-brand-name">
+                  <span className="text-gold">Apex</span>
+                  <span className="text-blue"> &amp; Invest</span>
+                </span>
+              </div>
+              <p className="footer-brand-desc">
+                Premium real estate investment platform. Build wealth through institutional-grade property projects.
+              </p>
+            </div>
+
+            <div className="footer-links-group">
+              <div>
+                <p className="footer-links-col-title">Platform</p>
+                {['Portfolio', 'Accounts', 'Analytics'].map(t => (
+                  <p key={t} className="footer-link-item">{t}</p>
+                ))}
+              </div>
+              <div>
+                <p className="footer-links-col-title">Contact</p>
+                <p className="footer-link-item">123 Horizon Ave, Ste 400</p>
+                <p className="footer-link-item">contact@apexbuild.com</p>
+                <p className="footer-link-item">+1 (555) 123-4567</p>
+              </div>
+            </div>
           </div>
-          <div className="text-muted text-sm text-center md:text-right">
-            <p>123 Horizon Avenue, Suite 400</p>
-            <p>contact@apexbuild.com | +1 (555) 123-4567</p>
-            <p style={{ marginTop: '1rem' }}>© 2026 Apex Build & Invest. All Rights Reserved.</p>
+
+          <div className="footer-bottom">
+            <p className="footer-copyright">© 2026 Apex Build &amp; Invest. All Rights Reserved.</p>
+            <p className="footer-tagline">Regulated • Secure • Transparent</p>
           </div>
         </div>
       </footer>

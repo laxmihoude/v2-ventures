@@ -1,0 +1,484 @@
+/* ─── Accounts Page ──────────────────────────────────────────────────────────── */
+.accounts-page {
+  padding: 3rem 0;
+}
+
+.accounts-tagline {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.accounts-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.accounts-subtitle {
+  color: var(--text-muted);
+}
+
+.accounts-header {
+  margin-bottom: 2.5rem;
+}
+
+/* ─── Metrics Grid ───────────────────────────────────────────────────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: rgba(8, 22, 52, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-smooth);
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.metric-card.primary {
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.15) 0%, rgba(80, 200, 120, 0.08) 100%);
+  border-color: rgba(33, 150, 243, 0.3);
+  box-shadow: 0 0 40px rgba(33, 150, 243, 0.12);
+}
+
+.metric-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.metric-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-card-icon.blue {
+  background: rgba(33, 150, 243, 0.12);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+}
+
+.metric-card-icon.emerald {
+  background: rgba(80, 200, 120, 0.1);
+  border: 1px solid rgba(80, 200, 120, 0.25);
+}
+
+.metric-card-icon.gold {
+  background: rgba(241, 196, 15, 0.1);
+  border: 1px solid rgba(241, 196, 15, 0.25);
+}
+
+.metric-card-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.metric-card-value {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.metric-card-value.md {
+  font-size: 2rem;
+}
+
+.metric-card-growth {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.metric-mini-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.metric-mini-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.metric-mini-bar-fill.emerald { background: var(--emerald); }
+.metric-mini-bar-fill.gold    { background: var(--gold); }
+
+.metric-mini-note {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+/* ─── Accounts Main Grid ─────────────────────────────────────────────────────── */
+.accounts-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+}
+
+.accounts-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ─── Profile Card ───────────────────────────────────────────────────────────── */
+.profile-card {
+  padding: 2rem;
+}
+
+.profile-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--emerald));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(33, 150, 243, 0.4);
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.profile-menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.profile-menu-btn:hover {
+  background: var(--bg-glass-hover);
+  color: var(--text-main);
+}
+
+.profile-menu-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-menu-icon.blue {
+  background: rgba(33, 150, 243, 0.12);
+  border: 1px solid rgba(33, 150, 243, 0.25);
+}
+
+.profile-menu-icon.emerald {
+  background: rgba(80, 200, 120, 0.1);
+  border: 1px solid rgba(80, 200, 120, 0.2);
+}
+
+/* ─── Allocation Card ────────────────────────────────────────────────────────── */
+.allocation-card {
+  padding: 1.5rem;
+}
+
+.allocation-card-title {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.allocation-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.allocation-bar-inner {
+  display: flex;
+  height: 100%;
+}
+
+.allocation-bar-invested {
+  background: linear-gradient(90deg, var(--blue), var(--emerald));
+  border-radius: 4px 0 0 4px;
+  transition: flex 1s ease;
+}
+
+.allocation-bar-cash {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.allocation-legend {
+  display: flex;
+  justify-content: space-between;
+}
+
+.allocation-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.allocation-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.allocation-dot.blue   { background: var(--blue); }
+.allocation-dot.cash   { background: rgba(255, 255, 255, 0.1); }
+
+.allocation-legend-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ─── Accounts Right Column ──────────────────────────────────────────────────── */
+.accounts-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Active Investments Panel ───────────────────────────────────────────────── */
+.investments-panel {
+  padding: 2rem;
+}
+
+.investments-panel-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.investments-empty {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.investments-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.investments-empty-primary {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.investments-empty-secondary {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.investments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.investment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: all 0.2s;
+}
+
+.investment-row:hover {
+  border-color: var(--border-bright);
+  background: var(--bg-glass-hover);
+}
+
+.investment-row-left {}
+
+.investment-row-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.investment-row-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.investment-row-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.investment-row-value {
+  text-align: right;
+}
+
+.investment-row-amount {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.investment-row-status {
+  color: var(--emerald);
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: flex-end;
+}
+
+/* ─── Transaction History Panel ──────────────────────────────────────────────── */
+.history-panel {
+  padding: 2rem;
+}
+
+.history-panel-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.history-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.history-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.history-row-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.history-row-icon.investment {
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid rgba(255, 71, 87, 0.2);
+}
+
+.history-row-icon.withdrawal {
+  background: rgba(80, 200, 120, 0.1);
+  border: 1px solid rgba(80, 200, 120, 0.2);
+}
+
+.history-row-desc {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.history-row-time {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+
+.history-row-amount {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.history-row-amount.investment { color: var(--red); }
+.history-row-amount.withdrawal { color: var(--emerald); }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+}

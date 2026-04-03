@@ -1,89 +1,167 @@
 import { useUser } from '../contexts/UserContext';
-import { User, Shield, CreditCard, ArrowUpRight, ArrowDownRight, Clock } from 'lucide-react';
+import { User, Shield, CreditCard, ArrowUpRight, ArrowDownRight, Clock, TrendingUp, Wallet, Activity } from 'lucide-react';
+import './Accounts.css';
 
 export default function Accounts() {
   const { balance, investments, transactions, withdraw } = useUser();
 
   const totalInvested = investments.reduce((acc, inv) => acc + inv.currentValue, 0);
   const totalAssets = balance + totalInvested;
+  const portfolioPct = totalAssets > 0 ? Math.round((totalInvested / totalAssets) * 100) : 0;
 
   return (
-    <div className="container py-12 animate-fade-in">
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Account Dashboard</h1>
+    <div className="container accounts-page animate-fade-in">
 
-      {/* Top Metrics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" style={{ display: 'grid' }}>
-        <div className="glass-panel p-6" style={{ padding: '1.5rem', background: 'linear-gradient(135deg, rgba(30,41,59,0.9), rgba(59,130,246,0.1))' }}>
-          <p className="text-muted" style={{ marginBottom: '0.5rem' }}>Total Assets Value</p>
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 700 }} className="text-gradient">${totalAssets.toLocaleString()}</h2>
-        </div>
-        
-        <div className="glass-panel p-6" style={{ padding: '1.5rem' }}>
-          <p className="text-muted" style={{ marginBottom: '0.5rem' }}>Available Cash</p>
-          <h2 style={{ fontSize: '2rem', fontWeight: 700 }}>${balance.toLocaleString()}</h2>
+      {/* Page header */}
+      <div className="accounts-header">
+        <p className="accounts-tagline">Account Center</p>
+        <h1 className="accounts-title">My Dashboard</h1>
+        <p className="accounts-subtitle">Full overview of your assets, investments, and transaction history.</p>
+      </div>
+
+      {/* ── Top Metrics ── */}
+      <div className="metrics-grid">
+
+        {/* Total Assets */}
+        <div className="metric-card primary">
+          <div className="metric-card-header">
+            <div className="metric-card-icon blue">
+              <Activity size={16} color="var(--blue)" />
+            </div>
+            <span className="metric-card-label">Total Assets</span>
+          </div>
+          <p className="metric-card-value">${totalAssets.toLocaleString()}</p>
+          <div className="metric-card-growth">
+            <ArrowUpRight size={14} />
+            +4.2% this quarter
+          </div>
         </div>
 
-        <div className="glass-panel p-6" style={{ padding: '1.5rem' }}>
-          <p className="text-muted" style={{ marginBottom: '0.5rem' }}>Active Investments</p>
-          <h2 style={{ fontSize: '2rem', fontWeight: 700 }}>${totalInvested.toLocaleString()}</h2>
-          <p className="text-positive text-sm mt-2 flex items-center gap-1" style={{ marginTop: '0.5rem' }}>
-            <ArrowUpRight size={16} /> +4.2% This Quarter
-          </p>
+        {/* Available Cash */}
+        <div className="metric-card">
+          <div className="metric-card-header">
+            <div className="metric-card-icon emerald">
+              <Wallet size={16} color="var(--emerald)" />
+            </div>
+            <span className="metric-card-label">Available Cash</span>
+          </div>
+          <p className="metric-card-value md">${balance.toLocaleString()}</p>
+          <div className="metric-mini-bar">
+            <div
+              className="metric-mini-bar-fill emerald"
+              style={{ width: `${100 - portfolioPct}%` }}
+            />
+          </div>
+          <p className="metric-mini-note">{100 - portfolioPct}% of total assets</p>
+        </div>
+
+        {/* Active Investments */}
+        <div className="metric-card">
+          <div className="metric-card-header">
+            <div className="metric-card-icon gold">
+              <TrendingUp size={16} color="var(--gold)" />
+            </div>
+            <span className="metric-card-label">Invested</span>
+          </div>
+          <p className="metric-card-value md">${totalInvested.toLocaleString()}</p>
+          <div className="metric-mini-bar">
+            <div
+              className="metric-mini-bar-fill gold"
+              style={{ width: `${portfolioPct}%` }}
+            />
+          </div>
+          <p className="metric-mini-note">{portfolioPct}% of total assets</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8" style={{ display: 'grid' }}>
-        
-        {/* Profile Sidebar */}
-        <div className="glass-panel p-6 flex flex-col gap-6" style={{ padding: '2rem' }}>
-          <div className="flex items-center gap-4 border-b pb-6" style={{ borderBottom: '1px solid var(--border)', paddingBottom: '1.5rem' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <User size={32} color="#000" />
+      {/* ── Main Layout ── */}
+      <div className="accounts-grid">
+
+        {/* Sidebar */}
+        <div className="accounts-sidebar">
+
+          <div className="glass-card profile-card">
+            <div className="profile-card-header">
+              <div className="profile-avatar">
+                <User size={28} color="#fff" />
+              </div>
+              <div>
+                <h3 className="profile-name">John Investor</h3>
+                <span className="badge badge-blue">Premium Member</span>
+              </div>
             </div>
-            <div>
-              <h3 style={{ fontSize: '1.25rem' }}>John Investor</h3>
-              <p className="text-muted text-sm">Premium Member</p>
-            </div>
+
+            {[
+              { icon: Shield,     label: 'Security Settings', variant: 'blue',   color: 'var(--blue)'    },
+              { icon: CreditCard, label: 'Bank Methods',      variant: 'emerald', color: 'var(--emerald)' },
+            ].map(item => (
+              <button key={item.label} className="profile-menu-btn">
+                <div className={`profile-menu-icon ${item.variant}`}>
+                  <item.icon size={15} color={item.color} />
+                </div>
+                {item.label}
+              </button>
+            ))}
           </div>
 
-          <div className="flex flex-col gap-4">
-            <button className="flex items-center gap-3 p-3 rounded" style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.05)' }}>
-              <Shield className="text-primary" size={20} /> Security Settings
-            </button>
-            <button className="flex items-center gap-3 p-3 rounded" style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'rgba(255,255,255,0.05)' }}>
-              <CreditCard className="text-primary" size={20} /> Bank Methods
-            </button>
+          {/* Allocation mini card */}
+          <div className="glass-card allocation-card">
+            <p className="allocation-card-title">Portfolio Allocation</p>
+            <div className="allocation-bar">
+              <div className="allocation-bar-inner">
+                <div className="allocation-bar-invested" style={{ flex: portfolioPct }} />
+                <div className="allocation-bar-cash"     style={{ flex: 100 - portfolioPct }} />
+              </div>
+            </div>
+            <div className="allocation-legend">
+              <div className="allocation-legend-item">
+                <div className="allocation-dot blue" />
+                <span className="allocation-legend-label">Invested {portfolioPct}%</span>
+              </div>
+              <div className="allocation-legend-item">
+                <div className="allocation-dot cash" />
+                <span className="allocation-legend-label">Cash {100 - portfolioPct}%</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Portfolio & History */}
-        <div className="lg:col-span-2 flex flex-col gap-8" style={{ gridColumn: 'span 2' }}>
-          
-          {/* Current Active Investments */}
-          <div className="glass-panel p-6" style={{ padding: '2rem' }}>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Active Investments</h3>
-            
+        {/* Right column */}
+        <div className="accounts-right">
+
+          {/* Active Investments */}
+          <div className="glass-card investments-panel">
+            <h3 className="investments-panel-title">Active Investments</h3>
+
             {investments.length === 0 ? (
-              <p className="text-muted text-center py-8" style={{ padding: '2rem 0', textAlign: 'center' }}>No active investments. Head to the portfolio to start.</p>
+              <div className="investments-empty">
+                <div className="investments-empty-icon">
+                  <TrendingUp size={24} color="var(--text-dim)" />
+                </div>
+                <p className="investments-empty-primary">No active investments yet.</p>
+                <p className="investments-empty-secondary">Head to Portfolio to start growing your wealth.</p>
+              </div>
             ) : (
-              <div className="flex flex-col gap-4">
+              <div className="investments-list">
                 {investments.map(inv => (
-                  <div key={inv.id} className="flex justify-between items-center p-4 rounded" style={{ padding: '1rem', backgroundColor: 'rgba(15, 23, 42, 0.5)', border: '1px solid var(--border)' }}>
-                    <div>
-                      <h4 style={{ fontWeight: 600 }}>{inv.projectName}</h4>
-                      <p className="text-muted text-sm flex items-center gap-1" style={{ marginTop: '0.25rem' }}>
-                        <Clock size={14} /> Invested: {new Date(inv.date).toLocaleDateString()}
-                      </p>
-                    </div>
-                    <div className="text-right flex items-center gap-6">
-                      <div>
-                        <p style={{ fontWeight: 700, fontSize: '1.125rem' }}>${inv.currentValue.toLocaleString()}</p>
-                        <p className="text-positive text-sm text-right">Growth Active</p>
+                  <div key={inv.id} className="investment-row">
+                    <div className="investment-row-left">
+                      <h4 className="investment-row-name">{inv.projectName}</h4>
+                      <div className="investment-row-date">
+                        <Clock size={12} /> {new Date(inv.date).toLocaleDateString()}
                       </div>
-                      <button 
+                    </div>
+                    <div className="investment-row-right">
+                      <div className="investment-row-value">
+                        <p className="investment-row-amount">${inv.currentValue.toLocaleString()}</p>
+                        <p className="investment-row-status">
+                          <ArrowUpRight size={12} /> Growth Active
+                        </p>
+                      </div>
+                      <button
                         onClick={() => withdraw(inv.id)}
-                        className="btn-outline text-sm" 
-                        style={{ padding: '6px 12px', fontSize: '0.875rem' }}
+                        className="btn-outline"
+                        style={{ padding: '7px 14px', fontSize: '0.82rem', borderRadius: 10 }}
                       >
                         Withdraw
                       </button>
@@ -95,25 +173,28 @@ export default function Accounts() {
           </div>
 
           {/* Transaction History */}
-          <div className="glass-panel p-6" style={{ padding: '2rem' }}>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Transaction History</h3>
-            
+          <div className="glass-card history-panel">
+            <h3 className="history-panel-title">Transaction History</h3>
+
             {transactions.length === 0 ? (
-              <p className="text-muted text-center py-8" style={{ padding: '2rem 0', textAlign: 'center' }}>No recent transactions.</p>
+              <p className="history-empty">No recent transactions.</p>
             ) : (
-              <div className="flex flex-col gap-2">
+              <div className="history-list">
                 {transactions.map(tx => (
-                  <div key={tx.id} className="flex justify-between items-center py-3 border-b" style={{ padding: '0.75rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div className="flex items-center gap-3">
-                      <div style={{ padding: '8px', borderRadius: '50%', backgroundColor: tx.type === 'INVESTMENT' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)' }}>
-                        {tx.type === 'INVESTMENT' ? <ArrowDownRight className="text-negative" size={20} /> : <ArrowUpRight className="text-positive" size={20} />}
+                  <div key={tx.id} className="history-row">
+                    <div className="history-row-left">
+                      <div className={`history-row-icon ${tx.type === 'INVESTMENT' ? 'investment' : 'withdrawal'}`}>
+                        {tx.type === 'INVESTMENT'
+                          ? <ArrowDownRight size={18} color="var(--red)" />
+                          : <ArrowUpRight size={18} color="var(--emerald)" />
+                        }
                       </div>
                       <div>
-                        <p style={{ fontWeight: 500 }}>{tx.desc}</p>
-                        <p className="text-muted text-sm">{new Date(tx.date).toLocaleString()}</p>
+                        <p className="history-row-desc">{tx.desc}</p>
+                        <p className="history-row-time">{new Date(tx.date).toLocaleString()}</p>
                       </div>
                     </div>
-                    <p style={{ fontWeight: 600 }} className={tx.type === 'INVESTMENT' ? 'text-negative' : 'text-positive'}>
+                    <p className={`history-row-amount ${tx.type === 'INVESTMENT' ? 'investment' : 'withdrawal'}`}>
                       {tx.type === 'INVESTMENT' ? '-' : '+'}${tx.amount.toLocaleString()}
                     </p>
                   </div>
