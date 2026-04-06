@@ -1,0 +1,100 @@
+.accounts-page {
+  background-color: #0b021d; /* Deep blue/purple */
+  min-height: calc(100vh - 70px);
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  background-image: 
+    radial-gradient(ellipse at bottom, rgba(140, 0, 255, 0.15), transparent 70%),
+    radial-gradient(ellipse at top left, rgba(0, 243, 255, 0.1), transparent 50%);
+  padding-bottom: 2rem;
+  border-top: 1px solid rgba(138, 43, 226, 0.1);
+}
+
+/* Base override for glass panels ONLY in accounts page */
+.accounts-page .glass-panel {
+  background: rgba(10, 5, 40, 0.6) !important;
+  border: 1px solid rgba(138, 43, 226, 0.3) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(138, 43, 226, 0.1), inset 0 0 10px rgba(0, 243, 255, 0.05) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radar / Grid overlay inside the user panel */
+.accounts-page .radar-bg {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 250px;
+  background-image:
+    radial-gradient(circle at bottom center, transparent 30%, rgba(0, 243, 255, 0.2) 31%, transparent 32%),
+    radial-gradient(circle at bottom center, transparent 50%, rgba(0, 243, 255, 0.2) 51%, transparent 52%),
+    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px;
+  background-position: bottom center;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.accounts-page .glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.8);
+  color: #00f3ff;
+}
+
+.accounts-page .glow-magenta {
+  text-shadow: 0 0 8px rgba(181, 0, 255, 0.8);
+  color: #b500ff;
+}
+
+.accounts-page .btn-sci-fi {
+  background: rgba(0, 243, 255, 0.05);
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  color: #00f3ff;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.accounts-page .btn-sci-fi:hover {
+  background: rgba(0, 243, 255, 0.15);
+  border-color: #00f3ff;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.accounts-page .user-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffaa00, #ff8800);
+  box-shadow: 0 0 20px rgba(255, 170, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.accounts-page .tx-row {
+  border-bottom: 1px solid rgba(138, 43, 226, 0.15);
+  transition: background 0.2s ease;
+}
+
+.accounts-page .tx-row:hover {
+  background: rgba(138, 43, 226, 0.05);
+}
+
+/* Styling specifically for Recharts Bar drop-shadows */
+.accounts-page .chart-container {
+  height: 250px;
+  width: 100%;
+}
+
+.accounts-page .recharts-cartesian-grid-horizontal line, 
+.accounts-page .recharts-cartesian-grid-vertical line {
+  stroke: rgba(0, 243, 255, 0.1);
+}
